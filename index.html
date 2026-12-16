@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Powered by Jake — QA Tools, Production Flow & Continuous Improvement</title>
+<meta name="description" content="Practical QA tools built for the factory floor: stop tags, quality holds, calibration, repair-line photos, and yard containment. Designed by Jake, a QA Production Analyst in Southern Illinois.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%230d1117' stroke='%2322d3ee' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='monospace' font-size='28' font-weight='700' fill='%2322d3ee' text-anchor='middle'%3EJ%3C/text%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://poweredbyjake.com/">
+<meta property="og:title" content="Powered by Jake — QA Tools, Production Flow &amp; Continuous Improvement">
+<meta property="og:description" content="Practical QA tools built for the factory floor: stop tags, quality holds, calibration, repair-line photos, and yard containment.">
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --panel2:#1c232e; --line:#2b3442;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#22d3ee; --accent2:#f59e0b;
+    --green:#34d399; --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,-apple-system,Arial,sans-serif;line-height:1.6}
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(13,17,23,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:1.1rem;letter-spacing:.02em}
+  .emblem{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:2px solid var(--accent);border-radius:10px;color:var(--accent);font-family:Consolas,monospace;font-weight:700}
+  .nav nav{display:flex;gap:22px;flex-wrap:wrap}
+  .nav nav a{color:var(--muted);font-size:.95rem}
+  .nav nav a:hover{color:var(--text)}
+  .hero{padding:84px 0 64px;background:
+    radial-gradient(700px 320px at 15% 0%,rgba(34,211,238,.14),transparent 60%),
+    radial-gradient(700px 320px at 90% 10%,rgba(245,158,11,.10),transparent 60%)}
+  .kicker{color:var(--accent);font-family:Consolas,monospace;font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  h1{font-size:clamp(2.2rem,5.5vw,3.6rem);line-height:1.12;margin-bottom:18px}
+  h1 .hl{color:var(--accent)}
+  .lede{font-size:1.15rem;color:var(--muted);max-width:720px;margin-bottom:30px}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:12px 24px;border-radius:10px;font-weight:600;border:1px solid var(--line);color:var(--text);background:var(--panel)}
+  .btn.primary{background:var(--accent);color:#06202a;border-color:var(--accent)}
+  .btn:hover{filter:brightness(1.12)}
+  section{padding:64px 0}
+  section.alt{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:1.9rem;margin-bottom:10px}
+  .sub{color:var(--muted);max-width:720px;margin-bottom:36px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .card{background:var(--panel2);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:10px}
+  section.alt .card{background:var(--bg)}
+  .card h3{font-size:1.2rem}
+  .card p{color:var(--muted);font-size:.98rem;flex:1}
+  .tag{align-self:flex-start;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+  .tag.live{color:var(--green);border-color:var(--green)}
+  .tag.build{color:var(--accent2);border-color:var(--accent2)}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+  .step{border-left:3px solid var(--accent);padding:6px 0 6px 18px}
+  .step b{display:block;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.95rem}
+  .about{display:grid;grid-template-columns:1fr;gap:24px;max-width:820px}
+  .about p{color:var(--muted)}
+  .about p b{color:var(--text)}
+  ul.tight{list-style:none;display:grid;gap:10px;color:var(--muted)}
+  ul.tight li::before{content:"▸ ";color:var(--accent);font-weight:700}
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:.92rem}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot .emblem{width:32px;height:32px;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand"><span class="emblem">&lt;J/&gt;</span> Powered by Jake</div>
+    <nav>
+      <a href="#tools">Tools</a>
+      <a href="#flow">Production Flow</a>
+      <a href="#how">How I Build</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="kicker">Quality Assurance · Production Flow · Continuous Improvement</div>
+    <h1>QA tools that work<br>on the <span class="hl">factory floor</span>,<br>not just in a meeting.</h1>
+    <p class="lede">I'm Jake — a QA Production Analyst in Southern Illinois. I build practical, single-file tools that operators actually use: stop tags, quality holds, calibration tracking, defect photos, and containment systems that keep production moving and quality honest.</p>
+    <div class="btns">
+      <a class="btn primary" href="#tools">See the tools</a>
+      <a class="btn" href="#about">About Jake</a>
+    </div>
+  </div>
+</div>
+
+<section id="tools">
+  <div class="wrap">
+    <h2>The Toolbox</h2>
+    <p class="sub">Every tool here started the same way: a real problem on the floor, watched up close, then built small enough that the crew would actually use it.</p>
+    <div class="grid">
+
+      <div class="card">
+        <span class="tag live">Live on the floor</span>
+        <h3>Stop Tag Generator</h3>
+        <p>Digital nonconformance tags with a supervisor portal — print-ready tags, full traceability, and adoption across every shift. Replaced paper tags and cut tag costs dramatically.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag live">Live on the floor</span>
+        <h3>Quality Holds Tracker</h3>
+        <p>A live dashboard of material on quality hold — statuses, comments, and history that never disappears when a receipt clears. Built to read plant data and keep the whole team looking at the same picture.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag live">Live on the floor</span>
+        <h3>Calibration Manager</h3>
+        <p>Internal and external calibration tracking in one place: due dates, vendor schedules, out-of-service handling, and PDF records archived automatically. No more mystery gauges.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag build">Rolling out</span>
+        <h3>Repair Line Photo Sender</h3>
+        <p>Scan the stop tag, snap the defect, hit send. Photos file themselves straight to the tag and show up in the portal and on the repair dashboard — no camera transfers, no matching pictures after the fact.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag build">Designed &amp; pitched</span>
+        <h3>MRB Yard Slot System</h3>
+        <p>Numbered containment slots for nonconforming reels. The system assigns the slot, the driver just parks there, and QA audits with a Go &amp; See sheet — match, missing, or squatter.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag build">In development</span>
+        <h3>QA Lead Daily Report</h3>
+        <p>Structured shift reporting for QA leads: areas checked, findings, photos, and a clean PDF filed and emailed automatically at submit.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="flow" class="alt">
+  <div class="wrap">
+    <h2>Production Flow, Seen From Quality</h2>
+    <p class="sub">Quality isn't a gate at the end of the line — it's feedback at every step. These are the principles behind every tool above.</p>
+    <div class="steps">
+      <div class="step"><b>1 · See it where it happens</b><p>Floor process auditing and Go &amp; See walks. The real process is the one running at 2 a.m., not the one in the procedure.</p></div>
+      <div class="step"><b>2 · Make the right thing easy</b><p>If capturing data takes more than a scan and a tap, it won't happen on a busy shift. Design for gloves, noise, and distance.</p></div>
+      <div class="step"><b>3 · Close the loop fast</b><p>Test-failure teardowns, root cause with 5 Whys and Gemba, and feedback to the line while the run is still warm.</p></div>
+      <div class="step"><b>4 · Measure, then improve</b><p>Continuous improvement with real numbers: what's on hold, what's overdue, where defects actually start.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How I Build</h2>
+    <p class="sub">No heavyweight software, no per-seat licenses for the crew. Small tools, wired into systems the plant already has.</p>
+    <ul class="tight">
+      <li><b>Single-file HTML apps</b> that run on shared PCs and Android handheld scanners — nothing to install.</li>
+      <li><b>Power Automate + SharePoint</b> behind the scenes for filing, PDFs, and email routing.</li>
+      <li><b>Operator-first design:</b> giant buttons, scan-don't-type, offline queues so a dead Wi-Fi zone never loses data.</li>
+      <li><b>AI-assisted development</b> with custom agents for app building, teardown writing, and quality reporting.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <h2>About Jake</h2>
+    <div class="about">
+      <p><b>QA Production Analyst</b> in medium-voltage cable manufacturing, based in Southern Illinois. My days run from floor process auditing and electrical test-failure breakdowns to calibration oversight, data analysis, and building the automation that ties it together.</p>
+      <p>Background in QA lab leadership, layered process audits, and root-cause work — and a firm belief that the best quality system is the one the floor trusts enough to use. Studying toward ASQ Six Sigma certification, and always building the next tool.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><span class="emblem">&lt;J/&gt;</span>&nbsp; Powered by Jake · Southern Illinois</div>
+    <div>Built with the same single-file approach as the tools above.</div>
+  </div>
+</footer>
+
+</body>
+</html>
